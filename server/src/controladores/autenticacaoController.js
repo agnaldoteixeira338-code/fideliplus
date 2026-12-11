@@ -2,6 +2,15 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import { query } from '../configuracao/bancoDados.js';
 
+// Contas de demonstração usadas pelo botão "Entrar como visitante".
+// A senha delas não pode ser trocada, senão um visitante trancaria os outros.
+const EMAILS_DEMO = ['demo.cliente@fideli.com', 'demo.dono@fideli.com'];
+const MSG_CONTA_DEMO = 'Esta é uma conta de demonstração: a senha dela não pode ser alterada';
+
+function ehContaDemo(email) {
+  return EMAILS_DEMO.includes(String(email || '').trim().toLowerCase());
+}
+
 function emitirToken(user) {
   return jwt.sign({ id: user.id, role: user.role, nome: user.nome }, process.env.JWT_SECRET, {
     expiresIn: '24h',
@@ -74,6 +83,9 @@ export async function recuperarSenhaVerificar(req, res) {
   if (!email || !celular) {
     return res.status(400).json({ error: 'Informe e-mail e celular' });
   }
+  if (ehContaDemo(email)) {
+    return res.status(403).json({ error: MSG_CONTA_DEMO });
+  }
 
   const { rows } = await query('SELECT id FROM users WHERE email = $1 AND celular = $2', [email, celular]);
   if (!rows[0]) {
@@ -107,6 +119,11 @@ export async function recuperarSenhaRedefinir(req, res) {
   }
   if (payload.proposito !== 'reset-senha') {
     return res.status(401).json({ error: 'Token inválido para esta operação' });
+  }
+
+  const { rows: alvo } = await query('SELECT email FROM users WHERE id = $1', [payload.id]);
+  if (alvo[0] && ehContaDemo(alvo[0].email)) {
+    return res.status(403).json({ error: MSG_CONTA_DEMO });
   }
 
   const passwordHash = await bcrypt.hash(novaSenha, 10);
