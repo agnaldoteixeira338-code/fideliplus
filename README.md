@@ -140,6 +140,6 @@ Use o CPF do cliente demo (`000.000.000-00`) na tela de Check-in (visão do Dono
 
 **Agnaldo Teixeira**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/agnaldo-teixeira-329585307)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/agnaldoteixeiradev)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/agnaldoteixeira338-code)
 [![E-mail](https://img.shields.io/badge/E--mail-D14836?style=flat&logo=gmail&logoColor=white)](mailto:agnaldoteixeira338@gmail.com)
