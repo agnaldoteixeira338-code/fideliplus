@@ -10,7 +10,7 @@
 
 Sistema completo de fidelização de clientes para estabelecimentos comerciais (padarias, restaurantes, academias etc.), com contagem automática de visitas, descontos progressivos, favoritos e um módulo de saúde integrado.
 
-**🔗 Demo ao vivo:** [fideli-client.onrender.com](https://fideli-client.onrender.com)
+**🔗 Demo ao vivo:** [fideli-client.onrender.com](https://fideli-client.onrender.com): sem cadastro, clique em **"Visitante: Cliente"** ou **"Visitante: Dono"** na tela de login.
 *(o back-end gratuito "dorme" após um tempo sem uso — a primeira requisição pode levar ~30-60s para acordar)*
 
 ---
@@ -116,6 +116,8 @@ npm run dev       # http://localhost:5173, com proxy para a API
 |---------|---------------------------|----------|
 | Cliente | demo.cliente@fideli.com   | 123456   |
 | Dono    | demo.dono@fideli.com      | 123456   |
+
+Na tela de login, os botões **"Visitante: Cliente"** e **"Visitante: Dono"** entram direto nessas contas. A senha delas não pode ser trocada pela recuperação de senha, para que nenhum visitante tranque o acesso dos outros.
 
 Use o CPF do cliente demo (`000.000.000-00`) na tela de Check-in (visão do Dono) para testar o fluxo de visitas e descontos.
 
