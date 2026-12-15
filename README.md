@@ -119,6 +119,8 @@ npm run dev       # http://localhost:5173, com proxy para a API
 
 Na tela de login, os botões **"Visitante: Cliente"** e **"Visitante: Dono"** entram direto nessas contas. A senha delas não pode ser trocada pela recuperação de senha, para que nenhum visitante tranque o acesso dos outros.
 
+A demo já vem com dados de exemplo: 3 estabelecimentos (padaria, café e restaurante), 14 clientes fictícios com visitas espalhadas nos últimos meses, descontos calculados pelas regras e favoritos. A API recria esse estado ao iniciar e a cada hora (`server/src/servicos/servicoDemo.js`), mexendo só nos dados da demo; para desligar, use `DEMO_RESET=off`.
+
 Use o CPF do cliente demo (`000.000.000-00`) na tela de Check-in (visão do Dono) para testar o fluxo de visitas e descontos.
 
 ## O que está mockado nesta versão
